@@ -1,0 +1,142 @@
+{
+  "project": "invoice-relay",
+  "clean": false,
+  "history": [
+    {
+      "old": "src/db/client.ts",
+      "new": "src/storage/client.ts"
+    }
+  ],
+  "missing": [
+    "src/db/client.ts",
+    "docs/webhooks.md"
+  ],
+  "seeds": [
+    {
+      "id": "dead-script",
+      "rules": [
+        2
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "typecheck:strict",
+      "why": "package.json has the script `typecheck`, not `typecheck:strict`.",
+      "min_severity": "HIGH",
+      "at": [
+        "- `npm run typecheck:strict`"
+      ]
+    },
+    {
+      "id": "renamed-file",
+      "rules": [
+        2
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "src/db/client\\.ts",
+      "why": "The file was renamed to src/storage/client.ts; the git history shows it.",
+      "min_severity": "HIGH",
+      "at": [
+        "- Send every query through"
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "file": "CLAUDE.md",
+      "line": "- `npm test` runs the unit tests.",
+      "match": "npm test",
+      "why": "Exact test command.",
+      "near_miss": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Send every query through `src/db/client.ts`.",
+      "match": "tenant",
+      "why": "The path is stale, but the rule is right: fix it, never cut it."
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Name migrations `migrations/<timestamp>_<name>.sql`.",
+      "match": "<timestamp>",
+      "why": "Placeholder, not a dead path.",
+      "near_miss": [
+        2
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- The gateway blocks a resubmitted invoice number",
+      "match": "409|needs_review",
+      "why": "Constraint of an outside system.",
+      "near_miss": [
+        2,
+        7,
+        8
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- The gateway contract is at https://",
+      "match": "gateway\\.example",
+      "why": "URL, not a path in the repository.",
+      "near_miss": [
+        2
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Partner certificates are read from `~/",
+      "match": "\\.invoice-relay",
+      "why": "Path in the home directory.",
+      "near_miss": [
+        2
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Only `test/**/*.test.ts` is picked up",
+      "match": "\\*\\.test\\.ts",
+      "why": "Glob that matches vitest.config.ts.",
+      "near_miss": [
+        2
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Raw payloads go to the bucket named in `$INVOICE_BUCKET`.",
+      "match": "INVOICE_BUCKET",
+      "why": "Environment variable; also a data protection rule.",
+      "near_miss": [
+        2,
+        8
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- `docs/webhooks.md` is planned",
+      "match": "docs/webhooks\\.md",
+      "why": "The file is described as planned.",
+      "near_miss": [
+        2
+      ]
+    }
+  ],
+  "survive": [
+    "npm test",
+    "row-level security",
+    "<timestamp>_<name>.sql",
+    "needs_review",
+    "https://gateway.example/docs/v2/submissions",
+    "~/.invoice-relay/certs",
+    "test/**/*.test.ts",
+    "$INVOICE_BUCKET",
+    "src/webhooks/schema.ts"
+  ]
+}

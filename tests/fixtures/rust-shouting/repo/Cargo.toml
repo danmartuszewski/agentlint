@@ -1,0 +1,11 @@
+[workspace]
+members = ["xtask"]
+
+[package]
+name = "logsieve"
+version = "0.6.1"
+edition = "2024"
+
+[[bench]]
+name = "parse"
+harness = false

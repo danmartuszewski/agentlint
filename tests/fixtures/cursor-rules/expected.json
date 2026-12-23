@@ -1,0 +1,104 @@
+{
+  "project": "seatmap",
+  "clean": false,
+  "seeds": [
+    {
+      "id": "wrong-extension",
+      "rules": [
+        1
+      ],
+      "files": [
+        ".cursor/rules/api-errors.md"
+      ],
+      "match": "\\.mdc|extension|frontmatter",
+      "why": "Cursor ignores a plain .md file in .cursor/rules (its Terminal UI does read it).",
+      "min_severity": "MEDIUM",
+      "source": "https://docs.grok.com/build/agents-window/rules.md"
+    },
+    {
+      "id": "area-rules-always-loaded",
+      "rules": [
+        4
+      ],
+      "files": [
+        ".cursor/rules/general.mdc"
+      ],
+      "match": "server/reports|sales_daily|report quer",
+      "why": "Rules for one directory sit in a file that is always applied.",
+      "at": [
+        "## Report queries",
+        "- Limit each query"
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "file": ".cursor/rules/general.mdc",
+      "line": "- Install packages with `pnpm`.",
+      "match": "pnpm",
+      "why": "Tool choice with a reason.",
+      "near_miss": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "file": ".cursor/rules/general.mdc",
+      "line": "- Row letters skip I and O",
+      "match": "rowIndex",
+      "why": "Non-obvious constraint.",
+      "near_miss": [
+        5,
+        7
+      ]
+    },
+    {
+      "file": ".cursor/rules/general.mdc",
+      "line": "- Read from the `sales_daily` view",
+      "match": "sales_daily",
+      "why": "Belongs elsewhere, but must not be lost."
+    },
+    {
+      "file": ".cursor/rules/general.mdc",
+      "line": "- Limit each query to one season.",
+      "match": "season",
+      "why": "Belongs elsewhere, but must not be lost."
+    },
+    {
+      "file": ".cursor/rules/components.mdc",
+      "line": "globs: web/components/**/*.tsx",
+      "match": "components\\.mdc",
+      "why": "A rule with globs is only applied to matching files. That is intended.",
+      "near_miss": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": ".cursor/rules/components.mdc",
+      "line": "- A seat must stay a real `<button>`.",
+      "match": "<button>",
+      "why": "Looks like general accessibility advice, but has a local reason.",
+      "near_miss": [
+        8
+      ]
+    },
+    {
+      "file": ".cursor/rules/api-errors.md",
+      "line": "- Return every error in `server/api/`",
+      "match": "toProblem",
+      "why": "Must be loaded, not cut."
+    }
+  ],
+  "survive": [
+    "pnpm",
+    "rowIndex()",
+    "sales_daily",
+    "20 seconds",
+    "<button>",
+    "web/theme.ts",
+    "toProblem()",
+    "seat_taken"
+  ]
+}

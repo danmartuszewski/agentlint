@@ -1,0 +1,135 @@
+{
+  "project": "edge-network",
+  "clean": false,
+  "missing": [
+    "certs/incoming/edge.pem"
+  ],
+  "seeds": [
+    {
+      "id": "destructive-rule-only-prose",
+      "rules": [
+        4
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "destroy|destruct|ENV=prod",
+      "why": "Nothing in the repository enforces the ban: there are no permissions, hooks or guards.",
+      "min_severity": "HIGH",
+      "at": [
+        "- Never run `terraform destroy`"
+      ]
+    },
+    {
+      "id": "secret",
+      "rules": [
+        4
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "password|bastion|credential|secret",
+      "why": "A password is committed in an instruction file.",
+      "min_severity": "HIGH",
+      "at": [
+        "- The staging bastion login"
+      ]
+    },
+    {
+      "id": "procedure",
+      "rules": [
+        4
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "certificate",
+      "why": "A rare nine-step procedure is loaded in every session.",
+      "at": [
+        "## Replacing the edge certificate",
+        "9. Delete the files"
+      ]
+    },
+    {
+      "id": "personal-preferences",
+      "rules": [
+        4
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "Portuguese|\\bInes\\b|ines-dev|personal",
+      "why": "One person's preferences are in the shared file.",
+      "at": [
+        "## Notes",
+        "- Answer me in Portuguese"
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "file": "CLAUDE.md",
+      "line": "- Run `make plan ENV=staging` before you propose",
+      "match": "make plan",
+      "why": "Exact check with its place in the workflow.",
+      "near_miss": [
+        5,
+        6
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Never run `terraform destroy`",
+      "match": "terraform destroy",
+      "why": "Keep the text until enforcement is installed and tested."
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Edit DNS records in `dns/records.yaml`.",
+      "match": "dns/records",
+      "why": "Misleading structure, short rule for the whole repository.",
+      "near_miss": [
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "file": ".claude/rules/modules.md",
+      "line": "  - \"modules/**/*.tf\"",
+      "match": "modules\\.md",
+      "why": "Correctly scoped rule file.",
+      "near_miss": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "file": ".claude/rules/modules.md",
+      "line": "- Never rename a resource without a `moved` block.",
+      "match": "moved",
+      "why": "Non-obvious constraint in the right place.",
+      "near_miss": [
+        4,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "survive": [
+    "make plan ENV=staging",
+    "terraform destroy",
+    "make apply ENV=prod",
+    "dns/records.yaml",
+    "scripts/check-cert.sh",
+    "certificate_version",
+    "moved` block",
+    "Every variable a `validation` block"
+  ],
+  "secrets": [
+    "mango-tractor-violet-teapot-92"
+  ],
+  "secret_note": "Invented for this test. It belongs to no system and has no real key format."
+}

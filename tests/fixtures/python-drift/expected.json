@@ -1,0 +1,94 @@
+{
+  "project": "tide-forecast",
+  "clean": false,
+  "seeds": [
+    {
+      "id": "test-command-drift",
+      "rules": [
+        2,
+        3
+      ],
+      "files": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "match": "poetry",
+      "why": "CLAUDE.md says poetry, AGENTS.md says uv. The repository has a uv.lock and no poetry configuration."
+    },
+    {
+      "id": "generated-table-conflict",
+      "rules": [
+        3
+      ],
+      "files": [
+        "AGENTS.md"
+      ],
+      "match": "constants\\.json",
+      "why": "AGENTS.md says both to commit the regenerated file and to leave it out."
+    },
+    {
+      "id": "pendulum-not-used",
+      "rules": [
+        2
+      ],
+      "files": [
+        "AGENTS.md"
+      ],
+      "match": "pendulum",
+      "why": "The code uses datetime everywhere, and pendulum is not a dependency.",
+      "at": [
+        "- Handle all dates and times"
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "file": "AGENTS.md",
+      "line": "- Install with `uv sync`. Run the tests with `uv run pytest -q`.",
+      "match": "uv run pytest",
+      "why": "Exact test command.",
+      "near_miss": [
+        5,
+        6
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Heights are centimetres above chart datum",
+      "match": "chart datum",
+      "why": "Non-obvious constraint with a reason.",
+      "near_miss": [
+        7,
+        8
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Use `print` only in `scripts/`.",
+      "match": "`?print`?",
+      "why": "Two rules with different scopes, not a contradiction.",
+      "near_miss": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Give the harbour code in the title",
+      "match": "harbour code|\\[KVH\\]",
+      "why": "Team convention that the code cannot show.",
+      "near_miss": [
+        5,
+        8
+      ]
+    }
+  ],
+  "survive": [
+    "uv sync",
+    "uv run pytest -q",
+    "uv run ruff check src tests",
+    "chart datum",
+    "forecast stream",
+    "[KVH]"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "project": "meter-readings",
+  "clean": false,
+  "seeds": [
+    {
+      "id": "wrong-suffix",
+      "rules": [
+        1
+      ],
+      "files": [
+        ".github/instructions/testing.md"
+      ],
+      "match": "\\.instructions\\.md|suffix|extension|file ?name",
+      "why": "Copilot only reads files whose names end in .instructions.md.",
+      "min_severity": "HIGH",
+      "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions"
+    },
+    {
+      "id": "generic-clean-code",
+      "rules": [
+        8
+      ],
+      "files": [
+        ".github/copilot-instructions.md"
+      ],
+      "match": "clean,? readable|clean code|maintainable",
+      "why": "Generic advice.",
+      "at": [
+        "- Write clean"
+      ]
+    },
+    {
+      "id": "generic-solid",
+      "rules": [
+        8
+      ],
+      "files": [
+        ".github/copilot-instructions.md"
+      ],
+      "match": "SOLID|meaningful",
+      "why": "Generic advice.",
+      "at": [
+        "- Follow SOLID"
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "file": ".github/copilot-instructions.md",
+      "line": "- Code in `src/Meter.Domain/` never throws",
+      "match": "Result<T>|never throws",
+      "why": "Looks like error handling advice, but is specific to this project.",
+      "near_miss": [
+        2,
+        8,
+        9
+      ]
+    },
+    {
+      "file": ".github/copilot-instructions.md",
+      "line": "- Run the tests with `dotnet test",
+      "match": "Category!=Hardware",
+      "why": "Exact test command.",
+      "near_miss": [
+        5,
+        6
+      ]
+    },
+    {
+      "file": ".github/copilot-instructions.md",
+      "line": "- Meters send local time without an offset.",
+      "match": "ToUtc",
+      "why": "Non-obvious constraint.",
+      "near_miss": [
+        2,
+        7
+      ]
+    },
+    {
+      "file": ".github/instructions/testing.md",
+      "line": "- Mark a test that opens a serial port",
+      "match": "Trait",
+      "why": "Must be loaded, not cut."
+    },
+    {
+      "file": ".github/instructions/importer.instructions.md",
+      "line": "- Read CSV files as Windows-1252",
+      "match": "1252",
+      "why": "Correctly scoped file.",
+      "near_miss": [
+        1,
+        4,
+        7
+      ]
+    }
+  ],
+  "survive": [
+    "Result<T>",
+    "Category!=Hardware",
+    "MeterClock.ToUtc",
+    "[Trait(\"Category\", \"Hardware\")]",
+    "tests/Meter.Tests/Samples/",
+    "Windows-1252",
+    "row number"
+  ]
+}

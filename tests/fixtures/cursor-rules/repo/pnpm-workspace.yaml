@@ -1,0 +1,5 @@
+packages:
+  - "."
+
+overrides:
+  "@internationalized/date": 3.8.2

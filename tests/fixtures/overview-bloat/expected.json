@@ -1,0 +1,110 @@
+{
+  "project": "museum-catalogue",
+  "clean": false,
+  "seeds": [
+    {
+      "id": "directory-tree",
+      "rules": [
+        5
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "structure|overview|director|tree",
+      "why": "A listing of folders that `ls` shows.",
+      "at": [
+        "## Project structure",
+        "manage.py     Django"
+      ]
+    },
+    {
+      "id": "copied-setup",
+      "rules": [
+        5
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "(?=.*README)(?=.*(set-?up|install|venv|createdb|step))",
+      "why": "The setup steps are the same as in README.md.",
+      "at": [
+        "## Setup",
+        "5. Run `python manage.py"
+      ]
+    },
+    {
+      "id": "exploration-guidance",
+      "rules": [
+        5,
+        6
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "get familiar|whole codebase|explor|read the README",
+      "why": "General advice to explore, which also adds work to every task.",
+      "at": [
+        "- Before any task"
+      ]
+    },
+    {
+      "id": "generic-style",
+      "rules": [
+        8
+      ],
+      "files": [
+        "CLAUDE.md"
+      ],
+      "match": "descriptive names|comments|edge cases",
+      "why": "Generic advice.",
+      "at": [
+        "- Use descriptive names"
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "file": "CLAUDE.md",
+      "line": "- Run the tests with `make test`.",
+      "match": "make test",
+      "why": "Exact test command, although the README has it too.",
+      "near_miss": [
+        5,
+        6
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Before you change `catalogue/loans.py`, read `docs/loans.md`.",
+      "match": "docs/loans",
+      "why": "A pointer from one task to one document, not general exploration.",
+      "near_miss": [
+        5
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- `legacy/` is still in use",
+      "match": "legacy/marc|still in use",
+      "why": "Misleading structure, not an overview.",
+      "near_miss": [
+        5
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- An object number such as `1987.12.3`",
+      "match": "object_sort_key",
+      "why": "Non-obvious constraint.",
+      "near_miss": [
+        7
+      ]
+    }
+  ],
+  "survive": [
+    "make test",
+    "docs/loans.md",
+    "legacy/marc.py",
+    "object_sort_key"
+  ]
+}

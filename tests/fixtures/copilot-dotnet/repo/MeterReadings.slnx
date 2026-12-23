@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Meter.Domain/Meter.Domain.csproj" />
+  <Project Path="src/Meter.Import/Meter.Import.csproj" />
+  <Project Path="tests/Meter.Tests/Meter.Tests.csproj" />
+</Solution>

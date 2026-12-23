@@ -1,6 +1,6 @@
 # Research findings
 
-Based on "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" by Gloaguen, Mündler, Müller, Raychev, and Vechev (2026).
+Based on "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" by Gloaguen, Mündler-Sasahara, Müller, Raychev, and Vechev (2026).
 
 Paper: https://arxiv.org/abs/2602.11988
 
@@ -33,7 +33,7 @@ Removing the overviews from LLM-generated files made no significant difference t
 
 ### 2. Redundancy is a likely cause
 
-When existing documentation was removed from repositories, LLM-generated context files improved performance by 2.7% on average (Appendix B). The files aren't inherently bad; the authors conclude that they mostly repeat existing docs.
+When existing documentation was removed from repositories, LLM-generated context files improved performance by 2.7% on average (Appendix B; CTXbench, without Claude Code). The files aren't inherently bad; the authors conclude that they mostly repeat existing docs.
 
 ### 3. Tool instructions are followed
 
@@ -61,20 +61,21 @@ Developer-written files averaged 641 words, ranging from 24 to 2,003. The study 
 
 | Rule | Basis |
 |------|-------|
-| 1. No codebase overviews | Measured: no faster file discovery. Not shown: a gain from removing them |
-| 2. No redundancy with existing docs | Partly measured; the cause is the authors' interpretation |
-| 3. Minimize requirements | Authors' advice, based on the cost increase |
-| 4. Specify non-obvious tooling | Measured: agents follow it. Not shown: higher success |
-| 5. Document non-obvious constraints | Authors' advice |
-| 6. No exploration guidance | Judgment |
-| 7. No generic coding guidelines | Judgment |
-| 8. Prefer imperative over descriptive | Judgment |
-| 9. Keep it short | Judgment. The study found no clear effect of length |
-| 10. Never auto-generate the whole file | Measured: costs more, and developer-written files do better |
+| 1. It loads | Tool documentation |
+| 2. It is true | Measured for conventions, in the stale-file study below. Paths and commands: judgment |
+| 3. It is consistent | Judgment |
+| 4. It is in the right place | Tool documentation |
+| 5. It isn't a verified duplicate | Partly measured: overviews don't speed up file discovery. Not shown: a gain from removing them. Redundancy as the cause is the authors' interpretation; exploration guidance was not tested separately |
+| 6. Tooling and verification are kept | Measured: agents follow it, and some of it adds cost. Not shown: higher success |
+| 7. Non-obvious constraints are kept | Authors' advice |
+| 8. It isn't generic advice | Judgment |
+| 9. It is concrete and scoped | Tool makers' advice and judgment |
+
+Version 1 had two more rules. "Keep it short" was dropped because length had no clear effect. "Never auto-generate the whole file" rests on findings 4 and 5, and is now advice in the README.
 
 ## Related research
 
-- **Stale files:** in [a study of 320 runs](https://arxiv.org/abs/2610.30571) with Claude Code and Codex, without a precedence rule, 90.1% of the agents' choices followed an outdated instruction file over the existing code. Codex sometimes rewrote working code to match it. One sentence giving existing code precedence reversed this. The projects were synthetic. An outdated file may matter more than a long one.
+- **Stale files:** in [a study of 320 runs](https://arxiv.org/abs/2610.30571) with Claude Code and Codex, without a precedence rule, 90.1% of the agents' choices followed an outdated instruction file over the existing code. Codex sometimes rewrote working code to match it. One sentence in the user-level instruction file, giving the conventions in existing code precedence, reversed this. The projects were synthetic. An outdated file may matter more than a long one.
 
 ## Corrections
 

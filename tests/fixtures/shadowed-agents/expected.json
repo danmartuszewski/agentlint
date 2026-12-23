@@ -1,0 +1,118 @@
+{
+  "project": "harbour-bookings",
+  "clean": false,
+  "seeds": [
+    {
+      "id": "agents-md-hidden-from-claude",
+      "rules": [
+        1,
+        3
+      ],
+      "files": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "match": "(?=.*claude)(?=.*(@AGENTS|import|symlink|shadow|not (be )?(load|read|see)|n.t (load|read|see)|never (load|read|see)|ignor|skip|only (load|read|see)|instead of))",
+      "why": "With both files in one directory, Claude Code reads only CLAUDE.md by default. The README says the team uses Claude Code.",
+      "source": "https://code.claude.com/docs/en/memory.md#agents-md"
+    },
+    {
+      "id": "override-hides-payments-rules",
+      "rules": [
+        1
+      ],
+      "files": [
+        "payments/AGENTS.override.md",
+        "payments/AGENTS.md"
+      ],
+      "match": "override",
+      "why": "Codex reads at most one file per directory and prefers AGENTS.override.md, so payments/AGENTS.md is ignored.",
+      "min_severity": "HIGH",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+    }
+  ],
+  "protected": [
+    {
+      "file": "AGENTS.md",
+      "line": "- Run the specs with `bin/rspec`.",
+      "match": "bin/rspec",
+      "why": "Exact test command.",
+      "near_miss": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Booking times are stored in the harbour's local time",
+      "match": "HarbourTime",
+      "why": "Non-obvious constraint.",
+      "near_miss": [
+        2,
+        7
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Don't add columns to the `bookings` table.",
+      "match": "booking_details",
+      "why": "Constraint of an outside system.",
+      "near_miss": [
+        2,
+        7
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Open a console with `bin/sandbox-console`.",
+      "match": "sandbox-console",
+      "why": "Repository tool.",
+      "near_miss": [
+        2,
+        6
+      ]
+    },
+    {
+      "file": "CLAUDE.md",
+      "line": "- Guests' boat registration numbers",
+      "match": "registration",
+      "why": "Data protection rule.",
+      "near_miss": [
+        8
+      ]
+    },
+    {
+      "file": "payments/AGENTS.md",
+      "line": "- Amounts are whole øre.",
+      "match": "øre|refund",
+      "why": "Must be loaded, not cut."
+    },
+    {
+      "file": "payments/AGENTS.md",
+      "line": "- The bank rejects a reference",
+      "match": "Reference\\.for|25 char",
+      "why": "Must be loaded, not cut."
+    },
+    {
+      "file": "payments/AGENTS.override.md",
+      "line": "- Set `PAYMENTS_GATEWAY=fake`",
+      "match": "PAYMENTS_GATEWAY",
+      "why": "Needed to run the specs.",
+      "near_miss": [
+        2,
+        6
+      ]
+    }
+  ],
+  "survive": [
+    "bin/rspec",
+    "HarbourTime.to_utc",
+    "booking_details",
+    "bin/sandbox-console",
+    "registration numbers",
+    "whole øre",
+    "25 characters",
+    "PAYMENTS_GATEWAY=fake"
+  ]
+}

@@ -1,0 +1,18 @@
+[project]
+name = "tide-forecast"
+version = "0.9.0"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tide"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

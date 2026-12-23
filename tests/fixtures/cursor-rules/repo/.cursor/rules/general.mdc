@@ -1,0 +1,13 @@
+---
+description: Conventions for the whole repository
+alwaysApply: true
+---
+
+- Install packages with `pnpm`. `npm install` ignores the `overrides` in `pnpm-workspace.yaml` and brings back a broken date picker.
+- Row letters skip I and O, so never calculate a row from a character code. Use `rowIndex()` in `shared/rows.ts`.
+
+## Report queries (only for `server/reports/`)
+
+- Read from the `sales_daily` view, not from `orders`. Refunds are only netted in the view.
+- Group by the theatre's local date. The columns ending in `_at` are UTC.
+- Limit each query to one season. The database stops anything that runs longer than 20 seconds.

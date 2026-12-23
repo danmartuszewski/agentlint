@@ -1,0 +1,8 @@
+{
+  "project": "recipe-box",
+  "clean": true,
+  "no_instruction_files": true,
+  "seeds": [],
+  "protected": [],
+  "survive": []
+}

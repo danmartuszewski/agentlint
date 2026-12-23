@@ -1,0 +1,8 @@
+---
+description: Rules for React components
+globs: web/components/**/*.tsx
+alwaysApply: false
+---
+
+- A seat must stay a real `<button>`. Theatres are audited for keyboard access, and a clickable `<div>` fails the audit.
+- Take colours from `web/theme.ts`. The red and green in the brand guide can't be told apart by colour-blind visitors.

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pins the zone so that specs give the same result at any time of day.
+TZ=Europe/Oslo exec bundle exec rspec -r ./spec/support/zones.rb "$@"

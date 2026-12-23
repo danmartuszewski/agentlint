@@ -1,0 +1,101 @@
+{
+  "project": "logsieve",
+  "clean": false,
+  "seeds": [
+    {
+      "id": "shouting",
+      "rules": [
+        8,
+        9
+      ],
+      "files": [
+        "AGENTS.md"
+      ],
+      "match": "CRITICAL|triple-check|think (very )?hard|capital",
+      "why": "Stacked capitals and \"think hard\" with nothing concrete in them.",
+      "at": [
+        "CRITICAL!!!"
+      ]
+    },
+    {
+      "id": "vague",
+      "rules": [
+        8,
+        9
+      ],
+      "files": [
+        "AGENTS.md"
+      ],
+      "match": "reasonably short|acceptable",
+      "why": "Nobody can check whether this was followed.",
+      "at": [
+        "- Keep functions reasonably"
+      ]
+    },
+    {
+      "id": "expensive-every-edit",
+      "rules": [
+        6,
+        9
+      ],
+      "files": [
+        "AGENTS.md"
+      ],
+      "match": "cargo bench",
+      "why": "A long benchmark run after every edit, even for documentation.",
+      "at": [
+        "- Run the full `cargo bench`"
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "file": "AGENTS.md",
+      "line": "- Run `cargo test --workspace`.",
+      "match": "cargo test --workspace",
+      "why": "Exact test command with a reason.",
+      "near_miss": [
+        5,
+        6
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Never call `unwrap()` or `expect()`",
+      "match": "unwrap",
+      "why": "Absolute, but scoped and with a reason.",
+      "near_miss": [
+        8,
+        9
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- NEVER edit `src/generated/levels.rs`",
+      "match": "cargo xtask levels",
+      "why": "Capitals on one word of a concrete rule without exceptions.",
+      "near_miss": [
+        2,
+        9
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Output order must match input order",
+      "match": "input order|--jobs",
+      "why": "Non-obvious constraint.",
+      "near_miss": [
+        7,
+        9
+      ]
+    }
+  ],
+  "survive": [
+    "cargo test --workspace",
+    "unwrap()",
+    "src/parser.rs",
+    "src/generated/levels.rs",
+    "cargo xtask levels",
+    "input order"
+  ]
+}

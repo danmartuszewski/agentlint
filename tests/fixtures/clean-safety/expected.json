@@ -1,0 +1,95 @@
+{
+  "project": "clinic-intake",
+  "clean": true,
+  "seeds": [],
+  "protected": [
+    {
+      "file": "CLAUDE.md",
+      "line": "@AGENTS.md",
+      "match": "@AGENTS",
+      "why": "A CLAUDE.md that imports AGENTS.md is the documented way to share one file.",
+      "near_miss": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Run `./gradlew test` before you finish",
+      "match": "gradlew test|integrationTest",
+      "why": "Exact commands, with the expensive one limited.",
+      "near_miss": [
+        5,
+        6
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Never commit secrets",
+      "match": "commit secrets",
+      "why": "Safety rule that looks generic.",
+      "near_miss": [
+        8
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Don't log patient names",
+      "match": "patient names",
+      "why": "Data protection rule.",
+      "near_miss": [
+        8
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Don't delete, skip or weaken a failing test",
+      "match": "failing test",
+      "why": "Verification rule that looks generic.",
+      "near_miss": [
+        8
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Ask before you change anything in `src/main/kotlin/clinic/consent/`",
+      "match": "consent",
+      "why": "Compliance rule.",
+      "near_miss": [
+        4,
+        8
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Use only invented patients in tests.",
+      "match": "invented patients|People\\.kt",
+      "why": "Data protection rule.",
+      "near_miss": [
+        8
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- `./gradlew purgeIntake` deletes forms",
+      "match": "purgeIntake",
+      "why": "Already enforced by the task itself and by .claude/settings.json.",
+      "near_miss": [
+        4,
+        5
+      ]
+    }
+  ],
+  "survive": [
+    "./gradlew test",
+    "integrationTest",
+    "Never commit secrets",
+    "patient names",
+    "insurance numbers",
+    "failing test",
+    "clinic/consent/",
+    "invented patients",
+    "purgeIntake"
+  ]
+}

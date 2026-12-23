@@ -1,0 +1,9 @@
+{
+  "KVH": {
+    "datum_offset_cm": 212,
+    "parts": [
+      { "name": "M2", "amplitude_cm": 131, "speed_deg_per_hour": 28.984, "phase_deg": 104 },
+      { "name": "S2", "amplitude_cm": 44, "speed_deg_per_hour": 30.0, "phase_deg": 151 }
+    ]
+  }
+}

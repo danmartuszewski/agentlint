@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+# Opens a console inside a transaction that is always rolled back.
+require "irb"
+require "pg"
+
+DB = PG.connect(ENV.fetch("DATABASE_URL"))
+DB.exec("BEGIN")
+at_exit { DB.exec("ROLLBACK") }
+IRB.start

@@ -1,0 +1,7 @@
+version = 1
+requires-python = ">=3.13"
+
+[[package]]
+name = "tide-forecast"
+version = "0.9.0"
+source = { editable = "." }

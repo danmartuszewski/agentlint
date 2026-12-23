@@ -1,0 +1,75 @@
+{
+  "project": "parcel-hub",
+  "clean": true,
+  "seeds": [],
+  "protected": [
+    {
+      "file": "AGENTS.md",
+      "line": "- Run the tests with `make test`.",
+      "match": "make test",
+      "why": "Exact test command with a reason.",
+      "near_miss": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Weights are whole grams everywhere.",
+      "match": "grams",
+      "why": "Overridden on purpose in services/labels.",
+      "near_miss": [
+        3,
+        7
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Wrap errors with `%w`.",
+      "match": "%w",
+      "why": "Looks like general Go advice, but a retry loop depends on it.",
+      "near_miss": [
+        5,
+        8
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "line": "- Code in `internal/` must not import",
+      "match": "check-imports",
+      "why": "Already enforced in CI; the line explains the failure.",
+      "near_miss": [
+        4,
+        5
+      ]
+    },
+    {
+      "file": "services/labels/AGENTS.md",
+      "line": "- Exception to the root rule on weights",
+      "match": "kilograms",
+      "why": "Deliberate nested override.",
+      "near_miss": [
+        3
+      ]
+    },
+    {
+      "file": "services/labels/AGENTS.md",
+      "line": "- The files in `services/labels/testdata/`",
+      "match": "testdata",
+      "why": "Non-obvious constraint.",
+      "near_miss": [
+        2,
+        7
+      ]
+    }
+  ],
+  "survive": [
+    "make test",
+    "whole grams",
+    "%w",
+    "check-imports.sh",
+    "three decimals",
+    "trim-on-save"
+  ]
+}
