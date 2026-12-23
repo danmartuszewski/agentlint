@@ -1,47 +1,95 @@
 # Research findings
 
-Based on "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" by Gloaguen, Mündler, Müller, Raychev, and Vechev (2025).
+Based on "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" by Gloaguen, Mündler, Müller, Raychev, and Vechev (2026).
 
 Paper: https://arxiv.org/abs/2602.11988
 
+Figures are from version 3 (29 September 2026). See [Corrections](#corrections) for what changed since this project's first release.
+
 ## Summary
 
-Context files (AGENTS.md, CLAUDE.md, .cursorrules, etc.) often reduce task success rates while increasing inference costs by 20%+. Generating elaborate context files is counterproductive.
+Context files (AGENTS.md, CLAUDE.md, .cursorrules, etc.) don't generally improve task success rates, while LLM-generated ones increase inference costs by 20%+. Generating elaborate context files is wasted effort.
+
+**What was tested:** Claude Code with Sonnet 4.5, Codex with GPT-5.2 and GPT-5.1 mini, and Qwen Code with Qwen3-30B-Coder, on Python repositories. Newer models may behave differently.
 
 ## Quantitative results
 
 | Metric | LLM-generated files | Developer-written files |
 |--------|---------------------|------------------------|
-| Performance change | -0.5% to -2% | +4% avg on AGENTbench |
-| Cost increase | 20-23% | up to 19% |
-| Additional steps per task | 2.45-3.92 | varies |
-| Reasoning token increase | 14-22% | 2-20% |
+| Success rate change | -0.5% (p=0.87) and -2% (p=0.37), not significant | +2.4% avg (p=0.21), not significant |
+| Cost increase | 20% and 23%, significant | about 19% avg, significant |
+| Additional steps per task | 2.45 and 3.92 | 3.34 |
+| Reasoning token increase | 10-22% | 2-20% |
+
+Pairs are for SWE-bench and CTXbench (called AGENTbench in the first version of the paper). Developer-written files were tested on CTXbench only. Source: sections 4.2 and 4.3. The paper's text gives the developer-written cost increase as "at most" 19%, but its Table 2 shows 6-42% depending on the model, averaging about 19%.
 
 ## Key findings
 
-### 1. Codebase overviews don't help
+### 1. Codebase overviews don't help agents find files
 
-Agents don't discover relevant files faster when given directory listings or architecture descriptions. They just explore more broadly, consuming more resources. 100% of Sonnet-generated and 95-99% of other LLM-generated files included overviews, all wastefully.
+Agents don't discover relevant files faster when given directory listings or architecture descriptions (section 4.3). Most generated files include them anyway: 100% of Sonnet 4.5's, 99% of GPT-5.2's and 95% of Qwen3's, though only 36% of GPT-5.1 mini's.
 
-### 2. Redundancy is the core problem
+Removing the overviews from LLM-generated files made no significant difference to success or cost (Appendix B, Table 7). They are low-value content rather than proven harm.
 
-When existing documentation (.md files, docs/) was removed from repositories, LLM-generated context files improved performance by 2.7%. The files aren't inherently bad - they're bad because they duplicate existing docs.
+### 2. Redundancy is a likely cause
 
-### 3. Tool instructions work well
+When existing documentation was removed from repositories, LLM-generated context files improved performance by 2.7% on average (Appendix B). The files aren't inherently bad; the authors conclude that they mostly repeat existing docs.
 
-When context files mention specific tools (pytest, uv, grep, repo-specific CLIs), agents use those tools 1.6-2.5x more frequently. This is the most useful thing you can put in a context file.
+### 3. Tool instructions are followed
 
-### 4. LLM-generated files always underperform
+When context files mention specific tools, agents use them. `uv` was used 1.6 times per task when mentioned and under 0.01 times when not. Repository-specific tools were used 2.5 times per task when mentioned and under 0.05 times when not (section 4.3).
 
-Across all agents, all benchmarks, and all generating models (including the strongest available), LLM-generated files consistently hurt or showed negligible benefit. Stronger models don't generate better context files either.
+This cuts both ways: agents also follow instructions that cost more than they return. Removing testing instructions from LLM-generated files cut cost significantly on both benchmarks, with no significant change in success. Removing tooling instructions cut cost significantly on SWE-bench only. Table 7 covers GPT-5.2 only.
 
-### 5. Developer-written files provide modest value
+### 4. LLM-generated files cost more without helping
 
-Hand-written files outperformed LLM-generated ones across all four agents tested. Developers naturally write shorter, more targeted content focused on actual pain points.
+They lowered success in 5 of 8 settings, but not significantly, and they raised cost significantly. Stronger models did not necessarily generate better files: results were 2% better on one benchmark and 3% worse on the other (section 4.4).
+
+### 5. Developer-written files do better than generated ones
+
+Hand-written files significantly outperformed LLM-generated ones overall (p=0.038). Compared with no file at all, they helped every agent except Claude Code, but the average gain was not significant (section 4.2).
 
 ### 6. More exploration != better results
 
 Context files caused agents to execute more tests, read more files, and search more broadly. This increased activity did not translate to higher success rates - just higher costs.
+
+### 7. Length had no clear effect
+
+Developer-written files averaged 641 words, ranging from 24 to 2,003. The study found no clear relation between a file's length and success or cost (Appendix B, Figure 13).
+
+## Which rules this supports
+
+| Rule | Basis |
+|------|-------|
+| 1. No codebase overviews | Measured: no faster file discovery. Not shown: a gain from removing them |
+| 2. No redundancy with existing docs | Partly measured; the cause is the authors' interpretation |
+| 3. Minimize requirements | Authors' advice, based on the cost increase |
+| 4. Specify non-obvious tooling | Measured: agents follow it. Not shown: higher success |
+| 5. Document non-obvious constraints | Authors' advice |
+| 6. No exploration guidance | Judgment |
+| 7. No generic coding guidelines | Judgment |
+| 8. Prefer imperative over descriptive | Judgment |
+| 9. Keep it short | Judgment. The study found no clear effect of length |
+| 10. Never auto-generate the whole file | Measured: costs more, and developer-written files do better |
+
+## Related research
+
+- **Stale files:** in [a study of 320 runs](https://arxiv.org/abs/2610.30571) with Claude Code and Codex, without a precedence rule, 90.1% of the agents' choices followed an outdated instruction file over the existing code. Codex sometimes rewrote working code to match it. One sentence giving existing code precedence reversed this. The projects were synthetic. An outdated file may matter more than a long one.
+
+## Corrections
+
+The first release of this project used version 1 of the paper and overstated some results. Corrected in December 2026:
+
+| Earlier claim | Correction |
+|---------------|------------|
+| Published in 2025 | First posted in February 2026 |
+| Most context files reduce success rates | The drop for LLM-generated files is not statistically significant |
+| Developer-written files: +4% | +2.4% in version 3, not significant |
+| Agents use mentioned tools 1.6-2.5x more | 1.6 and 2.5 uses per task, against almost none when not mentioned |
+| The most effective files averaged 641 words | That is the average of all developer-written files |
+| 95-99% of other generated files had overviews | GPT-5.1 mini: 36% |
+| LLM-generated files always underperform | They did worse in 5 of 8 settings, not significantly |
+| Reasoning tokens: 14-22% for LLM-generated files | 10-22% |
 
 ## TL;DR
 
