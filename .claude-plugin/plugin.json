@@ -1,0 +1,10 @@
+{
+  "name": "agentlint",
+  "version": "2.1.0",
+  "description": "Reviews CLAUDE.md, AGENTS.md and other agent instruction files: do they load, are they true, do they agree, and do they earn their place?",
+  "author": { "name": "Daniel Martuszewski" },
+  "homepage": "https://github.com/danmartuszewski/agentlint",
+  "repository": "https://github.com/danmartuszewski/agentlint",
+  "keywords": ["claude-md", "agents-md", "instructions", "lint"],
+  "skills": ["./.claude/skills/"]
+}

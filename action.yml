@@ -1,0 +1,27 @@
+name: agentlint
+description: Checks that agent instruction files load, that the paths and scripts they name exist, and that they contain no secrets
+inputs:
+  path:
+    description: Root of the repository to check
+    default: "."
+  strict:
+    description: Set to "true" to fail on warnings too
+    default: "false"
+  ignore:
+    description: Regular expressions, one per line. Findings whose "file:line: message" matches are skipped
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ROOT: ${{ inputs.path }}
+        STRICT: ${{ inputs.strict }}
+        IGNORE: ${{ inputs.ignore }}
+      run: |
+        options=()
+        if [ "$STRICT" = true ]; then options+=(--strict); fi
+        while IFS= read -r pattern; do
+          if [ -n "$pattern" ]; then options+=("--ignore=$pattern"); fi
+        done <<< "$IGNORE"
+        python3 -I "$GITHUB_ACTION_PATH/ci/agentlint.py" "${options[@]}" -- "$ROOT"

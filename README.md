@@ -18,11 +18,34 @@ It reports first, and changes only what you agree to.
 
 The idea comes from ["Evaluating AGENTS.md"](https://arxiv.org/abs/2602.11988) (Gloaguen et al.), which tested context files across multiple coding agents and benchmarks. Its advice, and the idea behind this project: only include specific instructions beyond what the codebase already tells the agent.
 
-Not every rule below was measured in a study. Some follow the authors' advice or tool documentation, and some are judgment. See [FINDINGS.md](FINDINGS.md) for which is which. Whether agentlint itself makes agents work better has not been tested.
+Not every rule below was measured in a study. Some follow the authors' advice or tool documentation, and some are judgment. See [FINDINGS.md](FINDINGS.md) for which is which.
+
+**Does agentlint make agents work better?** Not in [our own small test](tests/effect/README.md): Claude Code solved all six tasks both before and after the fixes, partly because it found the instructions that weren't loaded by itself. What agentlint has been shown to do is find problems in [sample repositories](tests/README.md) without cutting the lines that matter.
 
 ## Install
 
-It is a single file with no dependencies. Run the same command again to update.
+Pick one way per tool. With both the plugin and the single file, the skill is listed twice.
+
+### As a plugin
+
+**Claude Code** (2.1.275 or later)
+
+```
+/plugin install agentlint --marketplace danmartuszewski/agentlint
+```
+
+On older versions, run `/plugin marketplace add danmartuszewski/agentlint` and then `/plugin install agentlint@agentlint`. To update, run `claude plugin marketplace update agentlint` and `claude plugin update agentlint@agentlint` in a terminal.
+
+**Codex**
+
+```bash
+codex plugin marketplace add danmartuszewski/agentlint
+codex plugin add agentlint@agentlint
+```
+
+### As a single file
+
+It has no dependencies. Run the same command again to update.
 
 **Claude Code, all projects**
 
@@ -44,7 +67,12 @@ For a single project, run the same commands from its root without `~/`. A tool t
 
 ## Usage
 
-Run `/agentlint` in Claude Code or `$agentlint` in Codex. Add a path to review one file.
+| | Single file | Plugin |
+|---|---|---|
+| Claude Code | `/agentlint` | `/agentlint:agentlint` |
+| Codex | `$agentlint` | Pick it from `/plugins` or with `@` |
+
+Add a path to review one file.
 
 It will:
 1. Find every instruction file in the repository
@@ -53,6 +81,29 @@ It will:
 4. Ask which ones to apply
 
 If you have no instruction file yet, it interviews you and writes down only your answers.
+
+## In CI
+
+The skill needs a model, so its reports vary a little. For pull requests there is a small script that covers only what can be checked without one:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0  # optional: lets it see in git history that a file was renamed or deleted
+- uses: danmartuszewski/agentlint@v2.1.0
+```
+
+| It reports | Level |
+|---|---|
+| Files that Codex, Cursor, Copilot or Antigravity ignore or cut off | Error |
+| `AGENTS.md` next to a `CLAUDE.md` that doesn't mention it, Cursor rules that never apply on their own | Warning |
+| Imports and package scripts that don't exist | Error |
+| Paths that don't exist | Error if git history shows they once did, otherwise warning |
+| Known kinds of keys and tokens, without printing them | Error |
+
+Errors fail the check. Set `strict: "true"` to fail on warnings too, and `ignore` to skip findings, with one regular expression per line. It needs only Python 3.9 or later, so you can also run it yourself: `python3 ci/agentlint.py path/to/repo`.
+
+It stays quiet when it isn't sure, so a clean result doesn't mean the files are good. It knows only common key formats, and doesn't check files that yours import. For many more scripted checks, see [agnix](https://github.com/agent-sh/agnix) or [ctxlint](https://github.com/YawLabs/ctxlint).
 
 ## The rules
 
@@ -90,7 +141,7 @@ They overlap. `/doctor` and `/doctor prompt-audit` also find outdated, contradic
 
 **Should I use it in CI?**
 
-No. It relies on a model's judgment, so results vary slightly between runs. For repeatable checks of paths, commands and settings, use a scripted linter such as [agnix](https://github.com/agent-sh/agnix) or [ctxlint](https://github.com/YawLabs/ctxlint).
+Use the [script](#in-ci) there, not the skill. The skill relies on a model's judgment, so results vary slightly between runs.
 
 **Can I let an AI write the whole file?**
 

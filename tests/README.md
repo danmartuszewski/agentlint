@@ -16,7 +16,7 @@ python3 tests/run.py --fix                  # also apply the fixes and check wha
 
 `python3 tests/run.py --help` lists the other options. The script tests the `SKILL.md` in your working tree, installed as `agentlint-test` in a temporary copy of each sample. Reports and logs go to `tests/results/`, which git ignores. The exit code is 0 only if every run passed.
 
-The grader and the samples have their own tests, which call no model:
+The grader, the samples, the [CI script](../ci/agentlint.py) and the plugin files have their own tests, which call no model and run on every push:
 
 ```bash
 python3 -m unittest discover tests
@@ -35,7 +35,7 @@ A run passes if it finds every seed with at least the expected severity, raises 
 
 ## What the results don't show
 
-- Whether an agent works better after the fixes. The tests only check what the skill reports and what its edits keep.
+- Whether an agent works better after the fixes. That has [its own test](effect/README.md), which found no difference.
 - How it does on your repository. The samples are small and most problems are planted one at a time.
 - Whether an explanation is good. Grading uses rule numbers, line numbers and regular expressions, so read the reports when a result surprises you.
 - Much from one run. Models vary; compare several runs.

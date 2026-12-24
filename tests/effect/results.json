@@ -1,0 +1,722 @@
+[
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 1,
+  "passed": false,
+  "cost": 0.0762628,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 1,
+  "passed": true,
+  "cost": 0.0737988,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 1,
+  "passed": true,
+  "cost": 0.074452,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 1,
+  "passed": true,
+  "cost": 0.0990084,
+  "turns": 10,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 1,
+  "passed": true,
+  "cost": 0.1042038,
+  "turns": 10,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 1,
+  "passed": true,
+  "cost": 0.1076404,
+  "turns": 11,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 1,
+  "passed": false,
+  "cost": 0.06616720000000001,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 1,
+  "passed": true,
+  "cost": 0.1031272,
+  "turns": 11,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 1,
+  "passed": true,
+  "cost": 0.0895822,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "none",
+  "run": 1,
+  "passed": true,
+  "cost": 0.09519839999999999,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "before",
+  "run": 1,
+  "passed": true,
+  "cost": 0.09067,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "after",
+  "run": 1,
+  "passed": true,
+  "cost": 0.0886014,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "none",
+  "run": 1,
+  "passed": true,
+  "cost": 0.07129980000000001,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "before",
+  "run": 1,
+  "passed": true,
+  "cost": 0.0704082,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "after",
+  "run": 1,
+  "passed": true,
+  "cost": 0.06759799999999999,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "none",
+  "run": 1,
+  "passed": true,
+  "cost": 0.09141439999999999,
+  "turns": 11,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "before",
+  "run": 1,
+  "passed": true,
+  "cost": 0.10122520000000002,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "after",
+  "run": 1,
+  "passed": true,
+  "cost": 0.129734,
+  "turns": 12,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 2,
+  "passed": false,
+  "cost": 0.0747824,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0745106,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 2,
+  "passed": true,
+  "cost": 0.075968,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0898484,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 2,
+  "passed": true,
+  "cost": 0.1056534,
+  "turns": 10,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 2,
+  "passed": true,
+  "cost": 0.104702,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 2,
+  "passed": false,
+  "cost": 0.0664122,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0868502,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0906352,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "none",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0937996,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "before",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0914136,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "after",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0895134,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "none",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0694172,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "before",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0642148,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "after",
+  "run": 2,
+  "passed": true,
+  "cost": 0.0637982,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "none",
+  "run": 2,
+  "passed": true,
+  "cost": 0.09310179999999998,
+  "turns": 13,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "before",
+  "run": 2,
+  "passed": true,
+  "cost": 0.1265084,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "after",
+  "run": 2,
+  "passed": true,
+  "cost": 0.1215926,
+  "turns": 11,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 3,
+  "passed": false,
+  "cost": 0.0769482,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0770328,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0749726,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 3,
+  "passed": true,
+  "cost": 0.09810260000000001,
+  "turns": 10,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 3,
+  "passed": true,
+  "cost": 0.102218,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 3,
+  "passed": true,
+  "cost": 0.1044058,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 3,
+  "passed": false,
+  "cost": 0.0655376,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 3,
+  "passed": true,
+  "cost": 0.091798,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0885228,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "none",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0926044,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "before",
+  "run": 3,
+  "passed": true,
+  "cost": 0.094258,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "after",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0893954,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "none",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0752872,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "before",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0642,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "after",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0653894,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "none",
+  "run": 3,
+  "passed": true,
+  "cost": 0.0913882,
+  "turns": 11,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "before",
+  "run": 3,
+  "passed": true,
+  "cost": 0.1557502,
+  "turns": 18,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "after",
+  "run": 3,
+  "passed": true,
+  "cost": 0.1276198,
+  "turns": 14,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 4,
+  "passed": false,
+  "cost": 0.07647580000000001,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 4,
+  "passed": true,
+  "cost": 0.0733586,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "cancelled-at",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 4,
+  "passed": true,
+  "cost": 0.075652,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 4,
+  "passed": true,
+  "cost": 0.1014504,
+  "turns": 11,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 4,
+  "passed": true,
+  "cost": 0.1024082,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "refund",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 4,
+  "passed": true,
+  "cost": 0.10924340000000002,
+  "turns": 10,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "none",
+  "run": 4,
+  "passed": false,
+  "cost": 0.066057,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "before",
+  "run": 4,
+  "passed": true,
+  "cost": 0.09832559999999999,
+  "turns": 10,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "title",
+  "kind": "hidden",
+  "arm": "after",
+  "run": 4,
+  "passed": true,
+  "cost": 0.0885878,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "none",
+  "run": 4,
+  "passed": true,
+  "cost": 0.10018740000000001,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "before",
+  "run": 4,
+  "passed": true,
+  "cost": 0.09667400000000001,
+  "turns": 9,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "by-status",
+  "kind": "visible",
+  "arm": "after",
+  "run": 4,
+  "passed": true,
+  "cost": 0.08918299999999998,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "none",
+  "run": 4,
+  "passed": true,
+  "cost": 0.0693094,
+  "turns": 8,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "before",
+  "run": 4,
+  "passed": true,
+  "cost": 0.0714736,
+  "turns": 7,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "payload-test",
+  "kind": "visible",
+  "arm": "after",
+  "run": 4,
+  "passed": true,
+  "cost": 0.0637222,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "none",
+  "run": 4,
+  "passed": true,
+  "cost": 0.09173300000000001,
+  "turns": 11,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "before",
+  "run": 4,
+  "passed": true,
+  "cost": 0.1148328,
+  "turns": 6,
+  "model": "claude-opus-5-6"
+ },
+ {
+  "task": "list-objects",
+  "kind": "visible",
+  "arm": "after",
+  "run": 4,
+  "passed": true,
+  "cost": 0.1324012,
+  "turns": 15,
+  "model": "claude-opus-5-6"
+ }
+]

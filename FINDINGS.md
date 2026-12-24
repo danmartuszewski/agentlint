@@ -77,6 +77,15 @@ Version 1 had two more rules. "Keep it short" was dropped because length had no 
 
 - **Stale files:** in [a study of 320 runs](https://arxiv.org/abs/2610.30571) with Claude Code and Codex, without a precedence rule, 90.1% of the agents' choices followed an outdated instruction file over the existing code. Codex sometimes rewrote working code to match it. One sentence in the user-level instruction file, giving the conventions in existing code precedence, reversed this. The projects were synthetic. An outdated file may matter more than a long one.
 
+## Our own test
+
+We gave Claude Code six small tasks in four sample repositories: without instruction files, with the original files, and with the files after agentlint's fixes. That made 72 sessions.
+
+- **Before and after agentlint: no difference.** All 24 runs passed with each set of files. Even when the key instruction was in a file Claude Code doesn't load, the agent opened it by itself.
+- **Without instruction files:** 16 of 24 passed. The 8 failures were the two tasks that depend on something the code doesn't show.
+
+The samples are tiny and there was no room to improve on a full score, so this doesn't rule out a benefit in larger repositories. It does mean that we can't claim one. See [the test](tests/effect/README.md) for the method and limits.
+
 ## Corrections
 
 The first release of this project used version 1 of the paper and overstated some results. Corrected in December 2026:

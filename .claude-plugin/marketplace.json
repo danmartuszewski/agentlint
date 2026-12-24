@@ -1,0 +1,12 @@
+{
+  "name": "agentlint",
+  "description": "Reviews agent instruction files such as CLAUDE.md and AGENTS.md",
+  "owner": { "name": "Daniel Martuszewski" },
+  "plugins": [
+    {
+      "name": "agentlint",
+      "source": "./",
+      "description": "Reviews CLAUDE.md, AGENTS.md and other agent instruction files"
+    }
+  ]
+}
