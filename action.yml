@@ -8,7 +8,7 @@ inputs:
     description: Set to "true" to fail on warnings too
     default: "false"
   ignore:
-    description: Regular expressions, one per line. Findings whose "file:line: message" matches are skipped
+    description: 'Regular expressions, one per line. Findings whose "file:line: message" matches are skipped'
     default: ""
 runs:
   using: composite
