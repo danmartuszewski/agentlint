@@ -87,7 +87,7 @@ If you have no instruction file yet, it interviews you and writes down only your
 The skill needs a model, so its reports vary a little. For pull requests there is a small script that covers only what can be checked without one:
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     fetch-depth: 0  # optional: lets it see in git history that a file was renamed or deleted
 - uses: danmartuszewski/agentlint@v2.1.0
